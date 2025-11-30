@@ -59,7 +59,26 @@ export class InMemoryTodoRepository implements ITodoRepository {
     return this.todos.filter((t) => t.userId === userId);
   }
 
+  async delete(id: string): Promise<Boolean> {
+    this.todos = this.todos.filter((t) => t.id !== id);
+    return true;
+  }
+
   async findDueReminders(currentTime: Date): Promise<Todo[]> {
     return this.todos.filter((t) => t.remindAt && t.remindAt <= currentTime);
+  }
+
+  async shared(id: string, userId: string): Promise<Todo | null> {
+    this.todos = this.todos.map((t) => {
+      if (t.id === id) {
+        if (t.sharedWith) {
+          t.sharedWith = [userId, ...t.sharedWith];
+        } else {
+          t.sharedWith = [userId];
+        }
+      }
+      return { ...t };
+    });
+    return this.todos.find((t) => t.id === id) || null;
   }
 }
