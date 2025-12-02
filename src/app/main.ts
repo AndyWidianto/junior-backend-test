@@ -36,7 +36,7 @@ async function bootstrap() {
     try {
       const user = await todoService.createUser(body);
       res.status(201).json({
-        message: "Berhasil membuat user",
+        message: "Successfully",
         data: user
       });
     } catch (err) {
@@ -50,7 +50,7 @@ async function bootstrap() {
     try {
       const user = await todoService.getUser(id);
       res.status(200).json({
-        message: "Berhasil mengambil user",
+        message: "Successfully",
         data: user
       });
     } catch (err) {
